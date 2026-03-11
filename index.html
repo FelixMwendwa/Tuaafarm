@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUAA Farm - Sustainable Agriculture in Kalamba, Makueni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2d5a27;
+            --secondary-green: #4a7c43;
+            --accent-gold: #d4a853;
+            --light-green: #e8f5e9;
+            --earth-brown: #5d4037;
+            --cream: #faf8f5;
+            --dark-text: #1a1a1a;
+            --gray-text: #666;
+            --success-green: #28a745;
+            --error-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-color: var(--cream);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo i {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-green);
+            z-index: 1001;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-toggle:focus {
+            outline: none;
+        }
+
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(45, 90, 39, 0.8), rgba(45, 90, 39, 0.6)), url('https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/9c72178b8bc85542bf8e116a5f43ade1014cf0b7.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: white;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 168, 83, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: white;
+            opacity: 0.8;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+
+        .section-header p {
+            color: var(--gray-text);
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--gray-text);
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-item i {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .feature-item h4 {
+            color: var(--primary-green);
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Activities Section */
+        .activities {
+            background: var(--light-green);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .activity-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .activity-card:hover .activity-image img {
+            transform: scale(1.1);
+        }
+
+        .activity-icon {
+            position: absolute;
+            bottom: -25px;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(212, 168, 83, 0.3);
+            z-index: 10;
+        }
+
+        .activity-content {
+            padding: 3rem 2rem 2rem;
+        }
+
+        .activity-content h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        .activity-content p {
+            color: var(--gray-text);
+            line-height: 1.7;
+        }
+
+        /* Training Section */
+        .training {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .training::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .training-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .training-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .training-content p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .training-list {
+            list-style: none;
+        }
+
+        .training-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .training-list i {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .training-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .training-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(45, 90, 39, 0.9), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-top: 0.3rem;
+            width: 24px;
+        }
+
+        .contact-item h4 {
+            color: var(--primary-green);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .contact-item p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .contact-item a {
+            color: var(--secondary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Map Container */
+        .map-wrapper {
+            margin-top: 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: white;
+            padding: 1rem;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .map-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary-green);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn.loading {
+            color: transparent;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Form Status Messages */
+        .form-status {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-status.success {
+            display: flex;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-status.error {
+            display: flex;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .form-status i {
+            font-size: 1.2rem;
+        }
+
+        /* Alternative Contact Methods */
+        .alt-contact {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .alt-contact h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--light-green);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark-text);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .contact-method i {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .contact-method:hover i {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: white;
+            padding: 4rem 2rem 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.9;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Mobile Navigation Styles */
+        @media (max-width: 968px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 5rem;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+            }
+
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1.5rem 2rem;
+                width: 100%;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a:hover {
+                background: var(--light-green);
+                padding-left: 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid,
+            .training-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .nav-menu {
+                width: 85%;
+            }
+
+            .contact-item {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Intersection Observer Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-leaf"></i>
+                TUAA Farm
+            </a>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars" id="menuIcon"></i>
+            </button>
+
+            <div class="nav-overlay" id="navOverlay"></div>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#activities" class="nav-link">Activities</a></li>
+                    <li><a href="#training" class="nav-link">Training</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to TUAA Farm</h1>
+            <p>TUAA Farm is a mixed farming farm located in Tuaa area, Kalamba, Makueni County, Kenya, dedicated to sustainable agriculture, quality food production, and community empowerment.</p>
+            <div class="hero-buttons">
+                <a href="#activities" class="btn btn-primary">
+                    <i class="fas fa-seedling"></i>
+                    Explore Our Farm
+                </a>
+                <a href="#about" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    Learn More
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>About TUAA Farm</h2>
+                <p>Rooted in tradition, growing towards sustainability in Makueni County</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/pmfias.b-cdn.net/6749760e52891d8d4dc98d328ec1430d1febf293.jpeg" alt="Mixed farming at TUAA Farm">
+                </div>
+                <div class="about-content fade-in">
+                    <h3>Nurturing Land, Empowering Community</h3>
+                    <p>Located in the heart of Tuaa area, Kalamba, Makueni County, Kenya, TUAA Farm represents the perfect blend of traditional farming wisdom and modern sustainable practices. Our farm sits on fertile land that has been carefully cultivated to support diverse agricultural activities.</p>
+                    <p>We believe in the power of mixed farming to create resilient, sustainable food systems that benefit both the environment and our local community. Our mission extends beyond food production to include education, training, and community development.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Sustainable Practices</h4>
+                                <p>Eco-friendly farming methods</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Community Focus</h4>
+                                <p>Empowering local farmers</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4>Quality Produce</h4>
+                                <p>Premium agricultural products</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>Knowledge Sharing</h4>
+                                <p>Training & demonstrations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Farming Activities</h2>
+                <p>Diverse agricultural practices for a sustainable future</p>
+            </div>
+            <div class="activities-grid">
+                <!-- Mixed Farming -->
+                <div class="activity-card fade-in">
+                    <div class="activity-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.usda.gov/6d240edac2eba36c1da2048ecd8b0bb3f1c69037.jpg" alt="Mixed Farming">
+                        <div class="activity-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Mixed Farming</h3>
+                        <p>Integration of crops and livestock for sustainable farming systems. Our mixed approach ensures soil fertility, reduces waste, and creates a balanced ecosystem where animals and plants support each other's growth.</p>
+                    </div>
+                </div>
+
+                <!-- Livestock Farming -->
+                <div class="activity-card fade-in">
+                    <div class="activity-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/8e079c14bf33fbf4a3d0c0f3f53db89b2006ba1d.jpg" alt="Livestock Farming">
+                        <div class="activity-icon">
+                            <i class="fas fa-cow"></i>
+                        </div>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Livestock Farming</h3>
+                        <p>Raising cattle, goats, and other farm animals using ethical and sustainable practices. Our livestock program focuses on breed improvement, proper nutrition, and animal welfare to ensure high-quality meat and dairy products.</p>
+                    </div>
+                </div>
+
+                <!-- Poultry Farming -->
+                <div class="activity-card fade-in">
+                    <div class="activity-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.kalmbachfeeds.com/1b186271424349d10309c8fcbc37f0acae41e99d.jpg" alt="Poultry Farming">
+                        <div class="activity-icon">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Poultry Farming</h3>
+                        <p>Free-range chickens raised for eggs and meat in a natural environment. Our poultry operation emphasizes healthy breeding, organic feed, and spacious living conditions to produce nutritious eggs and quality poultry meat.</p>
+                    </div>
+                </div>
+
+                <!-- Snail Farming -->
+                <div class="activity-card fade-in">
+                    <div class="activity-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.hobbyfarms.com/a5c8fd65b574c6ce5c1383bf803324befcaa6f29.jpg" alt="Snail Farming">
+                        <div class="activity-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Snail Farming (Heliciculture)</h3>
+                        <p>Sustainable snail production for food and cosmetic industries. This innovative farming practice provides a high-protein food source while requiring minimal space and resources, making it ideal for local entrepreneurs.</p>
+                    </div>
+                </div>
+
+                <!-- Tree Crops -->
+                <div class="activity-card fade-in">
+                    <div class="activity-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/palmdoneright.com/e583642114d9e6906a5d02c104d2a5849c30fca1.jpg" alt="Oil Palm Plantation">
+                        <div class="activity-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Tree Crops</h3>
+                        <p>Cultivating oil palm and other long-term crops for sustainable income. Our tree crop program focuses on high-yield varieties and proper maintenance to ensure consistent production of quality palm oil and other tree products.</p>
+                    </div>
+                </div>
+
+                <!-- Fruit Farming -->
+                <div class="activity-card fade-in">
+                    <div class="activity-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.wikifarmer.com/d53ee75c831b464fee12781901b663daec12a194.png" alt="Fruit Farming">
+                        <div class="activity-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Fruit Farming</h3>
+                        <p>Production of citrus fruits and mangoes using organic methods. Our orchards produce sweet, juicy citrus and mangoes that are sold fresh or processed into value-added products for local and regional markets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section class="training" id="training">
+        <div class="container">
+            <div class="training-grid">
+                <div class="training-content fade-in">
+                    <h2>Training & Community Support</h2>
+                    <p>At TUAA Farm, we believe knowledge should be shared. Our comprehensive training programs are designed to empower local farmers, youth, and agricultural enthusiasts with practical skills for sustainable farming success.</p>
+                    <ul class="training-list">
+                        <li>
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Agricultural training programs covering modern farming techniques</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Practical farming demonstrations with hands-on experience</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-users-cog"></i>
+                            <span>Support and knowledge sharing with local farmers</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Youth empowerment through agricultural education</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-handshake"></i>
+                            <span>Community development initiatives and partnerships</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="training-image fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/eos.com/4008b77e210fc9ef8d1620f112f5ecc074197a4e.webp" alt="Agricultural Training">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Farm Gallery</h2>
+                <p>Explore the beauty of sustainable farming at TUAA Farm</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.usda.gov/6d240edac2eba36c1da2048ecd8b0bb3f1c69037.jpg" alt="Crop Fields">
+                    <div class="gallery-overlay">
+                        <h4>Crop Fields</h4>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/eos.com/4008b77e210fc9ef8d1620f112f5ecc074197a4e.webp" alt="Citrus Trees">
+                    <div class="gallery-overlay">
+                        <h4>Citrus Orchard</h4>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.wikifarmer.com/d53ee75c831b464fee12781901b663daec12a194.png" alt="Mango Trees">
+                    <div class="gallery-overlay">
+                        <h4>Mango Orchard</h4>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/8e079c14bf33fbf4a3d0c0f3f53db89b2006ba1d.jpg" alt="Livestock">
+                    <div class="gallery-overlay">
+                        <h4>Livestock</h4>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.kalmbachfeeds.com/1b186271424349d10309c8fcbc37f0acae41e99d.jpg" alt="Poultry">
+                    <div class="gallery-overlay">
+                        <h4>Poultry Farming</h4>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.hobbyfarms.com/a5c8fd65b574c6ce5c1383bf803324befcaa6f29.jpg" alt="Snail Farming">
+                    <div class="gallery-overlay">
+                        <h4>Snail Farming</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Contact Us</h2>
+                <p>Get in touch with TUAA Farm in Kalamba, Makueni County</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Visit Our Farm</h3>
+                    <p style="margin-bottom: 2rem; color: var(--gray-text);">We welcome visitors, potential partners, and anyone interested in learning about sustainable farming practices. Located in the heart of Makueni County, Kenya.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Tuaa Area, Kalamba, Makueni County, Kenya</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p><a href="tel:+254745831231">+254 745 831 231</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:mwendwafeli35@gmail.com">mwendwafeli35@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Visiting Hours</h4>
+                                <p>Monday - Saturday: 8:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real Google Map -->
+                    <div class="map-wrapper">
+                        <div class="map-badge">
+                            <i class="fas fa-map-pin"></i>
+                            Find us in Kalamba, Makueni
+                        </div>
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255281.19891822717!2d37.3175175!3d-1.867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f11e109f0b3d7%3A0x6e6e6e6e6e6e6e6e!2sKalamba%2C%20Makueni%20County%2C%20Kenya!5e0!3m2!1sen!2sus!4v1709900000000!5m2!1sen!2sus" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="TUAA Farm Location - Kalamba, Makueni County, Kenya">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in">
+                    <h3 style="color: var(--primary-green); margin-bottom: 1.5rem; font-size: 1.5rem;">Send Us a Message</h3>
+                    
+                    <!-- Success/Error Messages -->
+                    <div id="formStatus" class="form-status">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="statusMessage"></span>
+                    </div>
+
+                    <!-- Formspree Form - Messages go to mwendwafeli35@gmail.com -->
+                    <form 
+                        id="contactForm" 
+                        action="https://formspree.io/f/mvzwapla" 
+                        method="POST"
+                    >
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" placeholder="What is this regarding?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+
+                    <!-- Alternative Contact Methods -->
+                    <div class="alt-contact">
+                        <h4>Or reach us directly:</h4>
+                        <div class="contact-methods">
+                            <a href="mailto:mwendwafeli35@gmail.com?subject=Inquiry from TUAA Farm Website" class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <span>mwendwafeli35@gmail.com</span>
+                            </a>
+                            <a href="tel:+254745831231" class="contact-method">
+                                <i class="fas fa-phone"></i>
+                                <span>+254 745 831 231</span>
+                            </a>
+                            <a href="https://wa.me/254745831231" target="_blank" class="contact-method">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp Us</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-leaf"></i> TUAA Farm</h3>
+                    <p>Sustainable agriculture for a better tomorrow. Located in Tuaa area, Kalamba, Makueni County, Kenya. We are committed to quality food production and community empowerment through modern farming practices.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#activities">Our Activities</a></li>
+                        <li><a href="#training">Training</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Mixed Farming</a></li>
+                        <li><a href="#">Livestock</a></li>
+                        <li><a href="#">Poultry</a></li>
+                        <li><a href="#">Training Programs</a></li>
+                        <li><a href="#">Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> Tuaa, Kalamba, Makueni County, Kenya</li>
+                        <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +254 745 831 231</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> mwendwafeli35@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TUAA Farm. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-gold);"></i> for sustainable agriculture</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        const menuIcon = document.getElementById('menuIcon');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            
+            if (isMenuOpen) {
+                navMenu.classList.add('active');
+                navOverlay.classList.add('active');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+                document.body.style.overflow = 'hidden';
+            } else {
+                navMenu.classList.remove('active');
+                navOverlay.classList.remove('active');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeMenu() {
+            if (isMenuOpen) {
+                toggleMenu();
+            }
+        }
+
+        // Event listeners
+        mobileMenuToggle.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', closeMenu);
+
+        // Close menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Close menu on window resize if open
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 968 && isMenuOpen) {
+                closeMenu();
+            }
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen) {
+                closeMenu();
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form Handling with Formspree
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formStatus = document.getElementById('formStatus');
+        const statusMessage = document.getElementById('statusMessage');
+
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+
+            try {
+                const formData = new FormData(contactForm);
+                
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    showStatus('Thank you! Your message has been sent successfully. We will get back to you soon.', 'success');
+                    contactForm.reset();
+                } else {
+                    throw new Error('Failed to send message');
+                }
+            } catch (error) {
+                showStatus('Sorry, there was an error sending your message. Please try again or contact us directly via email or phone.', 'error');
+                console.error('Form submission error:', error);
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+            }
+        });
+
+        function showStatus(message, type) {
+            formStatus.className = 'form-status ' + type;
+            statusMessage.textContent = message;
+            
+            // Update icon based on type
+            const icon = formStatus.querySelector('i');
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else {
+                icon.className = 'fas fa-exclamation-circle';
+            }
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                formStatus.className = 'form-status';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
